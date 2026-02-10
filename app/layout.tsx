@@ -4,6 +4,7 @@ import "./globals.css"
 import "./fonts.css"
 import { EB_Garamond } from "next/font/google"
 import { GeistSans } from "geist/font/sans"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const garamond = EB_Garamond({
   subsets: ["latin"],
@@ -28,7 +29,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${garamond.variable} ${geist.variable}`}>
-      <body className={`${geist.className} antialiased`}>{children}</body>
+      <body className={`${geist.className} antialiased`}>
+        {children}
+        <SpeedInsights />
+      </body>
     </html>
   )
 }
